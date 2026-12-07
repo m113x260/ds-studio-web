@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b12">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DS Studio">
+  <meta name="description" content="DS Studio — lecteur Nintendo DS dans votre navigateur.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <title>DS Studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="DS Studio accueil">
+        <span class="brand-mark">DS</span>
+        <span><b>DS STUDIO</b><small>HANDHELD PLAYER</small></span>
+      </a>
+      <button id="installBtn" class="install-btn" hidden>Installer <span>＋</span></button>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="live-dot"></span> WEB EDITION</div>
+        <h1>Votre console.<br><em>Votre bibliothèque.</em></h1>
+        <p>Une expérience Nintendo DS pensée pour l’écran de votre iPhone.</p>
+      </section>
+
+      <section class="console-card" aria-label="Console Nintendo DS">
+        <div class="console-head">
+          <div><span class="tiny-label">PLAYER</span><strong id="gameTitle">Aucun jeu chargé</strong></div>
+          <span class="status-pill" id="statusPill">EN ATTENTE</span>
+        </div>
+        <div id="game" class="game-frame">
+          <div class="empty-state" id="emptyState">
+            <div class="ds-glyph"><span></span><span></span></div>
+            <b>PRÊT À JOUER ?</b>
+            <p>Importez un fichier Nintendo DS au format .nds</p>
+            <button class="primary-btn" id="emptyImport">IMPORTER UN JEU <span>↗</span></button>
+          </div>
+        </div>
+        <div class="console-foot">
+          <span><i></i> ÉMULATION DANS LE NAVIGATEUR</span>
+          <span>DS / melonDS</span>
+        </div>
+      </section>
+
+      <section class="import-panel">
+        <div class="import-panel-head">
+          <div><span class="tiny-label">AJOUTER À LA CONSOLE</span><h2>Choisir un jeu</h2></div>
+          <span class="file-tag">.NDS</span>
+        </div>
+        <label class="drop-zone" id="dropZone">
+          <input id="romInput" type="file" accept=".nds,application/octet-stream">
+          <span class="upload-symbol">↑</span>
+          <b>Importer un fichier Nintendo DS</b>
+          <small>Parcourir l’app Fichiers de votre iPhone</small>
+          <span class="browse-btn">CHOISIR UN FICHIER <span>↗</span></span>
+        </label>
+        <div class="selected-file" id="selectedFile" hidden>
+          <span class="file-symbol">NDS</span>
+          <span class="selected-name"><b id="selectedName">Jeu sélectionné</b><small id="selectedSize">Fichier prêt à lancer</small></span>
+          <span class="ready-dot"></span>
+        </div>
+        <div class="player-controls">
+          <button id="pauseBtn" class="secondary-btn" disabled>Ⅱ <span>PAUSE</span></button>
+          <button id="resetBtn" class="secondary-btn" disabled>↻ <span>REDÉMARRER</span></button>
+        </div>
+      </section>
+
+      <section class="library-section">
+        <div class="section-heading">
+          <div><span class="tiny-label">COLLECTION</span><h2>Ma bibliothèque</h2></div>
+          <span class="count" id="libraryCount">00</span>
+        </div>
+        <div id="library" class="library-empty">
+          <span class="library-icon">▤</span>
+          <div><b>Votre bibliothèque est vide</b><p>Les jeux importés restent sur votre appareil.</p></div>
+        </div>
+      </section>
+
+      <section class="notice">
+        <span class="notice-icon">i</span>
+        <p><b>À savoir</b><br>Les jeux sont lus localement dans votre navigateur. DS Studio ne fournit ni ROM commerciale ni BIOS Nintendo. Utilisez uniquement des fichiers que vous êtes autorisé à utiliser.</p>
+      </section>
+    </main>
+
+    <footer><span>DS STUDIO WEB</span><span>VERSION 1.0</span></footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
