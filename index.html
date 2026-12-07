@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9e3d3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DS Studio">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css"><title>DS Studio</title>
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <a class="brand" href="#"><span class="logo">DS</span><span><b>DS STUDIO</b><small>DUAL SCREEN PLAYER</small></span></a>
+  <button id="install" class="small-btn" hidden>＋ Installer</button>
+</header>
+<section class="welcome">
+  <div class="eyebrow">NINTENDO DS EXPERIENCE</div>
+  <h1>Le jeu<br><span>reprend vie.</span></h1>
+  <p>Votre collection DS, directement dans Safari.</p>
+</section>
+<section class="console">
+  <div class="console-top"><div><small>EN COURS DE LECTURE</small><b id="playing">Aucun jeu sélectionné</b></div><span id="status" class="pill">PRÊT</span></div>
+  <div id="game" class="screens">
+    <div id="placeholder" class="screen-placeholder">
+      <div class="mini-ds"><i></i><i></i></div><b>INSÉREZ VOTRE JEU</b><small>Importez un fichier .nds ou .zip</small>
+    </div>
+  </div>
+  <div class="console-bottom"><span>● ÉMULATION WEB</span><span>MODE <b id="orientationLabel">PORTRAIT</b></span></div>
+</section>
+<section class="quick-actions">
+  <button id="pause" class="action" disabled>Ⅱ <small>PAUSE</small></button>
+  <button id="restart" class="action" disabled>↻ <small>RESTART</small></button>
+  <button id="save" class="action" disabled>▣ <small>SAUVER</small></button>
+  <button id="load" class="action" disabled>⇧ <small>CHARGER</small></button>
+</section>
+<section class="panel import-panel">
+  <div class="panel-head"><div><small>VOTRE COLLECTION</small><h2>Importer un jeu</h2></div><span class="filetype">NDS / ZIP</span></div>
+  <label class="picker">
+    <input id="rom" type="file" accept=".nds,.zip,application/zip,application/octet-stream">
+    <span class="upload">↑</span><b>Choisir un fichier dans Fichiers</b>
+    <small>Formats acceptés : .nds et .zip contenant un .nds</small>
+    <span class="browse">PARCOURIR LES FICHIERS　↗</span>
+  </label>
+  <div id="fileInfo" class="file-info" hidden></div>
+</section>
+<section class="panel">
+  <div class="panel-head"><div><small>VOS JEUX</small><h2>Bibliothèque</h2></div><span id="count" class="count">00</span></div>
+  <div id="library" class="empty">Votre bibliothèque est vide. Importez un jeu pour commencer.</div>
+</section>
+<section class="panel settings">
+  <div class="panel-head"><div><small>PERSONNALISATION</small><h2>Réglages de jeu</h2></div></div>
+  <div class="setting-row"><div><b>Disposition des écrans</b><small>Adapter la double fenêtre à votre position</small></div>
+    <select id="layout"><option value="portrait">Portrait — vertical</option><option value="landscape">Paysage — côte à côte</option></select>
+  </div>
+  <div class="setting-row"><div><b>Vitesse</b><small>Le moteur peut proposer l'avance rapide dans son menu</small></div>
+    <div class="speed"><button data-speed="1" class="chosen">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div>
+  </div>
+  <div class="setting-row"><div><b>Commandes tactiles</b><small>Configuration des touches du moteur</small></div><button id="controls" class="outline">Ouvrir</button></div>
+  <div class="setting-row"><div><b>Jaquette du jeu</b><small>Ajouter une image depuis Photos ou Fichiers</small></div><label class="outline">Choisir<input id="cover" type="file" accept="image/*" hidden></label></div>
+  <div id="coverPreview" class="cover-preview" hidden></div>
+</section>
+<section class="panel sharing">
+  <div class="panel-head"><div><small>GRAND ÉCRAN</small><h2>Partager l’affichage</h2></div></div>
+  <p>Sur iPhone, utilisez Recopie de l’écran dans le Centre de contrôle pour AirPlay. Pour Chromecast, utilisez la recopie d’écran depuis un appareil compatible ou Chrome sur ordinateur.</p>
+  <button id="airplay" class="outline wide">Comment partager mon écran</button>
+</section>
+<section class="footnote"><b>À propos des fonctions</b><p>Les sauvegardes rapides, les réglages de manette et l’avance rapide dépendent des fonctions exposées par la version du moteur EmulatorJS et du cœur DS. Le stockage hors ligne de l’interface ne met pas automatiquement en cache tous les fichiers du moteur. La diffusion AirPlay/Chromecast dépend du système et du navigateur.</p></section>
+<footer>DS STUDIO <span>ÉDITION NINTENDO · WEB</span></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="app.js"></script>
+</body></html>
