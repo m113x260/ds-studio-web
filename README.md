@@ -1,42 +1,30 @@
-DS Studio Web — iPhone 15
+# DS Studio Nintendo — mise à jour GitHub Pages
 
-Application Web progressive (PWA), interface en français et orientation portrait.
-Le moteur Nintendo DS est chargé depuis le CDN officiel d'EmulatorJS (`stable`) avec le cœur `nds`/melonDS.
+## Contenu
+- Interface Nintendo rétro moderne, portrait/paysage.
+- Import local `.nds` et `.zip` (le ZIP doit contenir au moins un `.nds`).
+- Bibliothèque locale IndexedDB avec ROMs et jaquettes ajoutées manuellement.
+- Commandes intégrées EmulatorJS, raccourcis pause/redémarrage et accès au menu du moteur.
+- PWA : manifeste et cache de l'interface.
+- Aide AirPlay/Chromecast.
 
-## Fonctionnalités préparées
-- Interface DS Studio premium adaptée au mobile.
-- Import local de fichiers `.nds` via le sélecteur iOS.
-- Lancement dans EmulatorJS / cœur Nintendo DS.
-- Bibliothèque locale avec stockage des fichiers importés dans IndexedDB (selon les limites de stockage de Safari).
-- Manifeste PWA et service worker pour mettre en cache l'interface.
-- Aucun jeu commercial ou BIOS Nintendo fourni.
+## Mise à jour du dépôt GitHub Pages
+1. Décompresser cette archive sur l'iPhone dans Fichiers.
+2. Ouvrir le dépôt GitHub `m113x260/ds-studio-web` dans Safari.
+3. Remplacer les anciens `index.html`, `style.css`, `app.js`, `manifest.webmanifest`, `sw.js` et le dossier `assets` par ceux de cette archive.
+4. Commit les changements sur la branche publiée (habituellement `main`, racine `/`).
+5. Attendre la publication Pages, puis recharger le site dans Safari. Si l'ancienne interface reste affichée, vider les données du site ou attendre l'expiration du cache service worker.
 
-## Publication sans Mac depuis iPhone
-Le projet doit être publié sur un hébergement HTTPS pour installer la PWA.
+## Limites techniques importantes
+- Le cœur DS est chargé depuis le CDN EmulatorJS et dépend d'Internet. Le service worker met en cache uniquement l'interface du site, pas l'intégralité du moteur WASM ni les ressources externes : le jeu hors ligne complet n'est donc pas garanti.
+- La fonction de sauvegarde/chargement est gérée par le menu EmulatorJS (Save State / Load State, Quick Save / Quick Load) lorsque disponible pour le cœur DS. Les boutons externes sont des raccourcis informatifs, pas une API de sauvegarde inventée.
+- Les options de remappage et l'avance rapide sont exposées dans le menu du moteur selon le cœur et sa version. Le sélecteur x1/x2/x4 est un profil visuel et n'impose pas une vitesse au moteur.
+- Les jaquettes automatiques nécessitent une base de données/API externe avec identifiants. Cette version propose une jaquette de remplacement et l'ajout manuel d'une image.
+- Sur iPhone, AirPlay se lance depuis Centre de contrôle > Recopie de l'écran. Safari iOS ne fournit pas de commande standard pour caster directement le canvas d'un émulateur vers Chromecast. La diffusion dépend du téléviseur, du navigateur et du périphérique.
+- Les ROMs sont stockées dans IndexedDB du navigateur. Les limites de stockage Safari, le nettoyage des données et le mode privé peuvent affecter leur conservation.
+- Aucun jeu commercial, BIOS ou firmware Nintendo n'est fourni. N'utilisez que les fichiers que vous êtes autorisé à utiliser.
 
-### Option simple : GitHub Pages
-1. Créez un compte sur https://github.com si nécessaire.
-2. Dans Safari, ouvrez https://github.com/new et créez un dépôt public nommé `ds-studio-web`.
-3. Décompressez l'archive dans l'app Fichiers de l'iPhone.
-4. Dans le dépôt GitHub, utilisez **Add file → Upload files** et sélectionnez les fichiers du dossier (index.html, style.css, app.js, manifest.webmanifest, sw.js et le dossier assets).
-5. Validez avec **Commit changes**.
-6. Dans **Settings → Pages**, choisissez **Deploy from a branch**, branche `main`, dossier `/ (root)`, puis **Save**.
-7. Attendez la publication. L'adresse sera de la forme `https://VOTRE-PSEUDO.github.io/ds-studio-web/`.
-
-### Installation sur iPhone
-1. Ouvrez le lien publié dans Safari (pas un navigateur intégré).
-2. Touchez **Partager**.
-3. Choisissez **Sur l’écran d’accueil** puis **Ajouter**.
-4. Lancez DS Studio depuis l'icône créée.
-
-## Limites à connaître
-- Le shell de l'application est mis en cache, mais le moteur WASM d'EmulatorJS est téléchargé depuis son CDN et nécessite une connexion lors du premier chargement. Cette configuration ne garantit pas une émulation hors ligne.
-- L'émulation DS peut être exigeante sur iPhone. Les performances et la compatibilité dépendent du jeu et de la version iOS/Safari.
-- Les fichiers importés sont conservés dans le stockage local IndexedDB du navigateur. La persistance dépend des réglages et de l’espace disponible dans Safari.
-- Les sauvegardes de jeu dépendent du stockage géré par le moteur EmulatorJS et des limites de stockage du navigateur.
-- Aucun ROM, BIOS propriétaire ou firmware Nintendo n'est fourni. N'utilisez que des copies que vous êtes légalement autorisé à utiliser.
-
-## Moteur et crédits
-- EmulatorJS : https://github.com/EmulatorJS/EmulatorJS
-- Documentation cœur Nintendo DS : https://www.emulatorjs.com/core/nds.html
-- Ce projet est un habillage web indépendant et n'est ni affilié à Nintendo ni approuvé par Nintendo.
+## Moteur
+EmulatorJS : https://emulatorjs.org/docs/
+Fonctionnalités : https://emulatorjs.org/docs/features/
+Options : https://emulatorjs.org/docs/options/

@@ -62,7 +62,7 @@ function launch(blob,name){
  window.EJS_color='#486b9a';
  window.EJS_backgroundColor='#1d2634';
  window.EJS_Buttons={playPause:true,restart:true,saveState:true,loadState:true,gamepad:true,volume:true,fullscreen:true,quickSave:true,quickLoad:true};
- const script=document.createElement('script');script.id='ejs-loader';script.src='https://cdn.emulatorjs.org/stable/loader.js';
+ const script=document.createElement('script');script.id='ejs-loader';script.src='https://cdn.emulatorjs.org/stable/data/loader.js';
  script.onload=()=>$('status').textContent='MOTEUR CHARGÉ';
  script.onerror=()=>{$('status').textContent='ERREUR';alert('Le moteur EmulatorJS ne s’est pas chargé. Vérifiez votre connexion.');};
  document.body.appendChild(script);
