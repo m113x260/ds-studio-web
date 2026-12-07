@@ -86,15 +86,6 @@ public class MainActivity extends Activity {
 
                 intent.setType("*/*");
 
-                intent.putExtra(
-                    Intent.EXTRA_MIME_TYPES,
-                    new String[]{
-                        "application/octet-stream",
-                        "application/zip",
-                        "image/*"
-                    }
-                );
-
                 intent.addFlags(
                     Intent.FLAG_GRANT_READ_URI_PERMISSION
                     | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
